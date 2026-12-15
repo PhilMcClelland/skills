@@ -1,0 +1,31 @@
+# Skills
+
+Agent skills for designing and building UI with agents. One so far; more as they're ready.
+
+## product-design-context
+
+**Agents build the median interface.** Give one a component library and everything comes out on-system, and nothing comes out specific to your product. It knows your Button, but it doesn't know your Offer.
+
+**Teach it the product first.** The skill writes down what a component library leaves out: the objects people work with, the jobs they do with them, how things relate, which component plays which role, and the solutions you've already approved. Agents read it before they pick a component.
+
+**Check the work against the jobs.** Machine checks first, then a fresh-context reviewer, then you. A mistake that comes back twice moves into a type, a lint rule, or a test, where prose can't be ignored.
+
+[Read the skill →](skills/product-design-context/SKILL.md)
+
+## Install
+
+```bash
+npx skills add PhilMcClelland/skills -g -a claude-code
+```
+
+Or copy `skills/<name>` into `~/.claude/skills/`.
+
+## Your own setup
+
+product-design-context reads an optional folder outside the skill, so a reinstall won't wipe it: `~/.config/product-design-context/projects.md` (where each repo keeps its design context, and how to run its checks) and `owner.md` (who approves patterns).
+
+## Credits
+
+Built on Yesenia Perez-Cruz's product primitives, surfaces, and grammar, and Kaelig Deloumeau-Prigent's work on verification; see the skill's `references/`. The inspection loop and stacked-tells idea are adapted from [Brad Frost's skills](https://github.com/bradfrost/skills) (MIT, see `NOTICE`).
+
+MIT licence.
