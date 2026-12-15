@@ -137,7 +137,8 @@ def main():
                 per_file[f][name] += 1
                 print(f"CONCERN {name}: {f}:{i}: {l.strip()[:140]}  # {why}")
     # One tell proves little; several kinds stacked in one file is the signature of
-    # unreviewed generated UI (Brad Frost's "count them"). Report the stacks.
+    # unreviewed generated UI (adapted from the "stack" in Brad Frost's vibe-killer).
+    # Report the stacks.
     stacks = sorted(((f, k) for f, k in per_file.items() if len(k) >= STACK_KINDS),
                     key=lambda fk: (-len(fk[1]), fk[0]))
     for f, k in stacks:

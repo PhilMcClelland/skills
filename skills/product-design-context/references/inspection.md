@@ -2,7 +2,7 @@
 
 The Check step checks one change. This file checks a whole repo on a cadence, in two parts: **design-context health** (are the materials, context, entry point, gates and loop doing their job?) and **front-end health** (accessibility and contrast: real and worth knowing, but they say nothing about whether the design context works, so they get their own lights). Read it whenever someone asks to inspect, audit or health-check a repo's design context, or to eval it.
 
-The loop is adapted from Brad Frost's `ds-inspection` skill (github.com/bradfrost/skills, MIT, read 2026-11-27): "not inspected" instead of guessing, scoped claims, re-runs that gather evidence before reading the last score, and his generation test (one build to find where agents trip). His ten stations, automotive voice, course links and /100 total are left out. Revised the same day after a first run on snowlands, an arm's-length critique, and a decision to drop the controlled eval as a practice.
+The loop is adapted from Brad Frost's `ds-inspection` skill (github.com/bradfrost/skills, MIT, read 2026-11-27; about two-thirds of the repo's commits are co-authored by Claude): "not inspected" instead of guessing, scoped claims, re-runs that gather evidence before reading the last score, and his generation test (one build to find where agents trip). His ten stations, automotive voice, course links and /100 total are left out. Revised the same day after a first run on snowlands, an arm's-length critique, and a decision to drop the controlled eval as a practice.
 
 ## Ground rules
 
