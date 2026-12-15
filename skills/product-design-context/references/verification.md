@@ -61,7 +61,7 @@ Use the same shape wherever agent output becomes system values: a script that re
 - https://derekniedringhaus.substack.com/p/context-isnt-compliance (response: "absence is not zero"; checks should report what they didn't cover)
 
 ## Evidence from a pilot experiment (2026-12)
-A controlled experiment is comparing agent builds with and without this skill's design context, across several design systems. Its pilot shaped the rules below. Numbers will come with the full write-up; until then, read these as directions, not conclusions.
+A controlled experiment is comparing agent builds with and without this skill's design context, across several design systems. Its pilot shaped the rules below. It was exploratory: about five builds per arm, one spec, and one builder model. Numbers will come with the full write-up; until then, read these as directions, not conclusions.
 
 **Seen in the pilot**
 - **Component roles are missing from design systems.** Builds rarely used tabs for a mode switch, and builds with the design context often put it beside the search box, where it read as a filter. → Component roles in `surfaces.md`, and the reviewer's control check.
@@ -71,8 +71,8 @@ A controlled experiment is comparing agent builds with and without this skill's 
 **Reasoned from the pilot**
 - **A mode needs a way in and out.** "Bulk edit is the same list, in counting mode" created a switch and said nothing about it. → Product-model States.
 - **Rules that conflict need a winner.** "One save after review" and "small changes shouldn't nag" pulled against each other, and builders resolved it inconsistently. → Product-model Rules, and Harden.
-- **The reviewer enforces the context.** Given the design context, the reviewer's blocking findings were mostly the context's own prescriptions. → BLOCKING must name a job from the brief.
-- **A judge given the product model rewards compliance.** A model judge holding the design context preferred the builds that followed it, far more often than a designer's blind picks did. This mirrors "a grader with no product model rewards polish" (above). To compare builds, use blind human picks, or a judge without either side's context.
+- **The reviewer enforces whatever BLOCKING is defined as.** The old prompt defined BLOCKING as "breaks a surface rule or canonical presentation". Without a design context the reviewer said nothing could be blocking; with one, every block was a context rule, some protecting a real job and some not. → BLOCKING must name a job from the brief.
+- **A model judge rewards completeness on its own.** Given only the brief and screenshots, never the design context, a model judge still preferred the builds that followed the context almost every time; a designer's blind picks barely agreed with it. It rewards feature richness without being told the rules. To compare builds, use blind human picks, and treat a model judge's preference as a completeness score, not a quality score.
 
 **Open questions**
 - **Do the reasons transmit?** A flat list of the same statements, with the reasons removed, was taken up about as well as the structured version. Whether the reasons improve quality is still open. If they don't, keep reasons only where they change decisions.
