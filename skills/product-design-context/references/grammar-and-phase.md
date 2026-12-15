@@ -1,6 +1,6 @@
 # Grammar and phase of work
 
-Two parts of Yesenia Perez-Cruz's model (`philosophy.md`) that sit between "what is this thing and what work is it for" and "which component". Read this for conviction 2 and the Build step, when writing a repo's Grammar or Phases section, or when a reviewer flags boxy, samey structure.
+Two ideas built on Yesenia Perez-Cruz's model (`philosophy.md`). The relationship types and the grammar/vocabulary split are hers; the cheapest-first device order in Step 2 is this skill's default, not hers. Both sit between "what is this thing and what work is it for" and "which component". Read this for conviction 2 and the Build step, when writing a repo's Grammar or Phases section, or when a reviewer flags boxy, samey structure.
 
 ## Grammar: structure follows the relationship
 
@@ -19,7 +19,8 @@ Element roles are the product's vocabulary: what each thing *is*. Grammar is how
 
 Most screens mix several. Name each group's relationship separately; the mistake is giving them all the same treatment.
 
-### Step 2: pick the device, cheapest first
+### Step 2: pick the device, cheapest first (this skill's default)
+Yesenia's own Polaris grammar used shaped objects and nested surfaces instead of dividers, because Shopify's resources are physical things with real boundaries. A product can choose that order deliberately; record the choice and its reason in `surfaces.md`.
 
 1. **Space**: proximity, alignment, a shared baseline, a gap between groups. It costs nothing visually and handles most grouping.
 2. **Line**: a divider, a rule, a connector. Use it when space alone can't separate or link (dense lists, linked items far apart).
