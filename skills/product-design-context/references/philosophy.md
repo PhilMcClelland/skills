@@ -8,11 +8,11 @@ Author of *Expressive Design Systems* (A Book Apart, 2019); led design systems a
 ## The thesis, step by step
 1. **Sameness is an architecture problem, not a creativity problem.** Component-first systems force varied data and tasks into identical boxes. "Everything works, but nothing is memorable."
 2. **Agents amplify sameness.** Given only a component library, an agent produces the median interface: "the plateau of sad gray icons". "Calling this inventing is generous."
-3. **Document product objects, not just UI parts.** Systems "document components, not the product objects those components serve." Agents need *product primitives* (discount, order, paycheck, task) with their anatomy, states and relationships, plus *surfaces* that say how each object should appear for a given intent.
+3. **Document product objects, not just UI parts.** Most design systems "document components, not the product objects those components serve" (her Into Design Systems talk, Mar 2026). Agents need *product primitives* (discount, order, paycheck, task) with their anatomy, states and relationships, plus *surfaces* that say how each object should appear for a given intent.
 4. **Agents don't exercise judgment, so give them the reasoning.** A principle in claude.md ("a colour or container has to carry meaning") made the agent flag nearly everything. A decision tree based on density broke on mixed pages: "Density was an output of the work. I had documented the output, but not the reasoning that led to it."
-5. **Examples beat prose.** Vetted real product solutions changed output more than any principle or UI rule. Without them, the agent fell back to generic forms and ledgers, for example treating a paycheck as editable ledgers.
+5. **Examples beat prose, for domain-specific shapes.** "Real product examples had a bigger impact than any design principle or UI rule I wrote." Without them, "the agent reverted to generic forms and basic tables the moment things got complex." Tokens and prompt rules were enough where a general SaaS pattern fit; her refined shapes, like "treating a paycheck as an editable set of ledgers instead of a standard form", needed real references.
 6. **Close the loop.** Trusted solutions live in local Figma files, in code and in people's heads. Bring them into the system with a label: "This is the trusted solution. This is the problem it solves. This is when to use it."
-7. **Coherence covers structure and space too.** "Visual inconsistency gets all the attention. But spatial incoherence is often worse." Agents invent structure too: inline edit versus modal versus full page.
+7. **Coherence covers structure and space too.** "We always hear about how visual inconsistency degrades a user experience, but structural incoherence can be even worse" (plateau post). Agents invent structure too: inline edit versus modal versus full page. Its navigational cousin, from a LinkedIn post (Sep 2026): when users can't tell "where they are, how far they've moved, or how to get back, that's spatial incoherence. And it can be even more disruptive than visual inconsistency."
 
 ## Her working model (Claude Code payroll prototype, Jul 2026)
 Three layers: tokens and primitive components → canonical product solutions → claude.md.
@@ -33,7 +33,7 @@ The decision sequence she gives the agent:
 - Talk demo: Claude given primitives and surfaces produced *design decisions*; without them it produced component picks.
 
 ## Design language as a product model (Aug 2026)
-Product model (objects, states, actions, relationships) → vocabulary (signs with stable meanings: resource nouns, action verbs, semantic roles) → grammar (does structure come from shape, line or space, chosen by the relationship: sequential, linked, nested, comparative, changing) → how the product speaks (colour, type, motion as communication). Design systems should teach the agent "how the product works, not only how it looks." "Composability creates room to shape. A design language teaches teams what to shape toward."
+Product model (objects, states, actions, relationships) → vocabulary (signs with stable meanings: resource nouns, action verbs, semantic roles) → grammar (does structure come from shape, line or space, chosen by the relationship: sequential, linked, nested, comparative, changing) → how the product speaks (colour, type, motion as communication). Teaching an agent the visual system "might help an agent learn how your product looks, but it doesn't necessarily teach it how your product works" (LinkedIn, Jul 2026). "Composability creates room to shape. A design language teaches teams what to shape toward."
 
 ## Component triage ("Beyond the Plateau of Sameness", Nov 2025)
 - **Accelerators**: unopinionated, low-level, few props, stable.
@@ -54,3 +54,5 @@ Products outgrow their structure. Overlays such as modals and sheets misrepresen
 - https://yeseniaperezcruz.substack.com/p/beyond-the-plateau-of-sameness (2025-11-06)
 - https://yeseniaperezcruz.substack.com/p/the-next-wave-of-design-systems-will (2023-03-18)
 - https://www.intodesignsystems.com/agenda/product-primitives-design-system (talk, 2026-03-19)
+- https://www.linkedin.com/posts/yeseniaperezcruz_theres-a-lot-of-conversation-right-now-about-activity-7488971096613085186-nbXJ (LinkedIn, 2026-07-31)
+- https://www.linkedin.com/posts/yeseniaperezcruz_often-when-we-think-about-product-drift-activity-7508972348507701250--y2l (LinkedIn, 2026-09-24)
