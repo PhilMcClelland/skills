@@ -18,7 +18,7 @@ Agent skills for designing and building UI with agents. One so far; more as they
 npx skills add PhilMcClelland/skills -g -a claude-code
 ```
 
-Or copy `skills/<name>` into `~/.claude/skills/`.
+For other agents, swap `-a claude-code` for `codex`, `cursor`, `github-copilot`, or `gemini-cli`. The skills are plain files: you can also copy `skills/<name>` into your agent's skills folder.
 
 ## Your own setup
 
