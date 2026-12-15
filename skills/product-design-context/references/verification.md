@@ -5,26 +5,26 @@ Researched 2026-11-17 from his site, his State of AI in Design Systems survey (J
 ## Who he is
 - Founder and co-chair of the W3C Design Tokens Community Group (DTCG v1, Oct 2025).
 - Polaris at Shopify (lead UX developer, then UX development manager, then staff), Salesforce Lightning Design System, Financial Times, Netlify.
-- Principal Designer on the Intuit Design System (Mar 2025–Apr 2026): an agent team turning Figma into "up to 90% production-ready code"; trained 1,000+ people to run agents.
+- Principal Designer on the Intuit Design System (Mar 2025–Apr 2026): an agent team turning Figma into "up to 90% production-ready code"; trained 1,000+ people to run agents (résumé).
 
 ## The core claims
 1. **One source of truth, held as data.** A token is a decision plus a name: primitives feed semantic tokens, which feed component tokens, and components consume only semantic tokens. "More than one source of truth means zero." Tokens are "a contract, not a file format."
-2. **Agents invent values unless they can look up the real ones.** Off-brand output "looks fine in review." Give agents lookups (MCP tools: get_tokens, get_component, list_themes, validate_against_tokens).
-3. **Tool-gating beats prohibition.** Make the agent fetch the truth instead of answering from memory. The Polaris skill says "you cannot trust your trained knowledge"; Primer says "CRITICAL: CALL THIS FIRST."
-4. **Validation loops turn guidelines into gates.** "None of them trust generation." The most common technique in his survey is validation loops (31), followed by prohibitions (28), curated context (23) and tool-gating (22). Only 4 techniques map design to code (Figma Code Connect: Carbon, Primer, Coinbase CDS).
-5. **Generate agent docs from source.** "Hand-written agent docs rot. These can't." Mantine regenerates its llms-full.txt each release; Cloudscape regenerates daily.
-6. **Agent-facing artifacts are measured, versioned software**, with evals and benchmarks. Atlassian publishes head-to-head evals; Astryx runs a nightly benchmark and keeps "no LLM in the enforcement path."
+2. **Agents invent values unless they can look up the real ones.** "Off-brand code looks fine in review — and ships." Give agents lookups (MCP tools: get_tokens, get_component, list_themes, validate_against_tokens; his proposed tool set, SeattleJS 2026).
+3. **Tool-gating beats prohibition**, in his reading (the study counts how often each is used, not how well it works). Make the agent fetch the truth instead of answering from memory. The Polaris skill says "you cannot trust your trained knowledge"; Primer says "CRITICAL: CALL THIS FIRST."
+4. **Validation loops turn guidelines into gates.** "None of them trust generation." The most common technique in his survey is validation loops (31), followed by prohibitions (28), curated context (23) and tool-gating (22). Only 4 techniques map design to code (Ant Design, Coinbase CDS, React Spectrum S2, shadcn/ui); Figma Code Connect ships in 3 systems (Carbon, Primer, Coinbase CDS).
+5. **Generate agent docs from source.** "Hand-written agent docs rot. These can't." Mantine regenerates llms.txt and llms-full.txt each release; Cloudscape regenerates its llms.txt daily.
+6. **Agent-facing artifacts are becoming measured, versioned software**, with evals and benchmarks. Atlassian publishes head-to-head evals (token, time and turn counts in blog posts; no harness or rubric published). Astryx runs a nightly benchmark (its design dimension uses a vision-model judge) and keeps its merge gate deterministic: "no LLM in the enforcement path" (Astryx, quoted in Kaelig's study).
 7. **His summary:** "Instruction hopes the model complies. Structure checks." "Give the machine interface the care you already give the component API."
 
 ## His agent pipeline: lessons that carry over
 - **Agents hand off documents, not conversations.** "Agents don't talk to each other. They read and write documents." Research got lost until it was written to a named file.
 - **Separate creation from evaluation.** Reviewers get fresh context: only the output and the spec. "Share less context than you think you need."
-- **Set iteration budgets and exit criteria before starting.** Visual review: up to 5 passes, stopping when gains fall under 2%, and reverting any regression. Stop when the same error repeats.
-- **A quality score with a hard stop.** The score drops when inputs are degraded, and the pipeline halts below 80% instead of guessing. In v1, 27 of 27 tokens were fabricated; three rules got that to zero.
+- **Set iteration budgets and exit criteria before starting.** Visual review: up to 5 passes, stopping when gains fall under 2%, and reverting any regression. The quality gate and accessibility auditor stop when the same error signature repeats ("Same error twice = bail").
+- **A quality score with a hard stop.** The score drops when inputs are degraded, and the pipeline halts below 80% instead of guessing. In v0.2, 27 of 27 tokens were fabricated; three rules got that to zero from v0.3 on.
 - **A push-back protocol.** Agents flag findings as BLOCKING, CONCERN or SUGGESTION.
-- **Diagnose the failure type before fixing.** Knowledge gaps need rules, coordination failures need a redesign, judgment gaps need human gates. Of his findings, 18 were fixable with rules, 9 needed tooling and 6 needed a human.
+- **Diagnose the failure type before fixing.** Knowledge gaps need rules, information loss between agents needs a coordination redesign, and correct-but-not-excellent output needs human gates. Of his findings, 18 were fixable with rules, 9 needed tooling and 6 needed a human.
 - **Human gates are permanent, not temporary**: screen-reader testing, hover and mouse feel, motion specs, detached Figma frames, selection cardinality, visual checks on custom indicators. One human decision then applies to every later agent, and the gates made the pipeline faster overall.
-- "'Correct' and 'excellent' are different things." "Make the system honest about its limits."
+- "'correct' and 'excellent' are different things." "The most honest thing an agent system can do is tell you where it stops."
 
 ## How this skill uses it, and where it deliberately differs
 - **Taken directly**: one source of truth, tool-gated context, deterministic checks before LLM review, fresh-context reviewer, bounded passes, explicit outcomes including "not checked", failure-type diagnosis, permanent human gates, A/B evidence for important rules.
@@ -58,7 +58,7 @@ Use the same shape wherever agent output becomes system values: a script that re
 - https://www.kaelig.fr/design-system-components-with-ai-agent-teams/ (2026-04-22)
 - https://state-of-ai-in-design-systems.netlify.app/ (insights.md, techniques.md; data from 2026-07-26 to 28)
 - https://www.kaelig.fr/2026-seattlejs/ (SeattleJS 2026)
-- https://derekniedringhaus.substack.com/p/context-isnt-compliance (response: "absence is not zero"; checks should report what they didn't cover)
+- https://derekniedringhaus.substack.com/p/context-isnt-compliance (response, 2026-09-29; quoting his tool Stage1's rule "absence is not zero"; checks should report what they didn't cover)
 
 ## Evidence
 The pilot experiment behind the component roles, layer tags, canonical rendering and job-based BLOCKING rules is written up for people, outside the skill, in the repo's `docs/evidence.md`.
