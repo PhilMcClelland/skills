@@ -14,7 +14,7 @@ Checks:
   - notes a surfaces file with no Grammar or Phases section (info)
   - drift: each canonical entry's Source code is fingerprinted in <dir>/.canonical-fingerprints.json; when the code
     changes, the entry is reported as possibly out of date until someone checks it and runs with --ack (warning).
-    Adapted from Fern's check:design-system (buildwithfern.com/post/rhizome-design-system).
+    Adapted from check:design-system by Kapil Gowru and Mathieu Legault at Fern (https://buildwithfern.com/post/rhizome-design-system, 2026-12-15).
 Exits 1 if there are errors (warnings alone exit 0).
 """
 import argparse
