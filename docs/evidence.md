@@ -3,7 +3,7 @@
 What the skill's newer rules rest on, and how strong each piece is. This file is for people; agents don't load it.
 
 ## Pilot experiment (2026-12)
-A controlled experiment is comparing agent builds with and without this skill's design context, across several design systems. Its pilot shaped the rules below. It was exploratory: about five builds per arm, one spec, and one builder model. Numbers will come with the full write-up; until then, read these as directions, not conclusions.
+A [controlled experiment](https://github.com/PhilMcClelland/product-design-context-evals) is comparing agent builds with and without this skill's design context, across several design systems. Its pre-registration, harness, tests and lab notebook are public there. Its pilot shaped the rules below. It was exploratory: about five builds per arm, one spec, and one builder model. Numbers will come with the full write-up; until then, read these as directions, not conclusions.
 
 **The headline:** in the pilot, the design context didn't make builds more correct (every build passed the hidden tests), and a designer's blind picks didn't favour it. The rules below came from how builds failed, not from a measured win.
 

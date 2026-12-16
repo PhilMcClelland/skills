@@ -10,7 +10,7 @@ Agent skills for designing and building UI with agents. One so far; more as they
 
 **Check the work against the jobs.** Machine checks first, then a fresh-context reviewer, then you. A mistake that comes back twice moves into a type, a lint rule, or a test, where prose can't be ignored.
 
-[Read the skill →](skills/product-design-context/SKILL.md) · [Evidence](docs/evidence.md) · [Changelog](CHANGELOG.md)
+[Read the skill →](skills/product-design-context/SKILL.md) · [Evidence](docs/evidence.md) · [Changelog](CHANGELOG.md) · [Experiment](https://github.com/PhilMcClelland/product-design-context-evals)
 
 ## Install
 
