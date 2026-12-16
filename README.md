@@ -6,6 +6,8 @@ Agent skills for designing and building UI with agents. One so far; more as they
 
 **Agents build the median interface.** Give one a component library and everything comes out on-system, and nothing comes out specific to your product. It knows your Button, but it doesn't know your Offer.
 
+A design system can't catch what goes wrong first. Kapil Gowru and Mathieu Legault, Fern's designers, describe an onboarding change whose backend logic moved while the screens kept their old order, which no longer made sense, and no token or component rule could flag it ([Rhizome: The Agentic Design System](https://buildwithfern.com/post/rhizome-design-system), 2026-12-15). That's a product-model problem.
+
 **Teach it the product first.** The skill writes down what a component library leaves out: the objects people work with, the jobs they do with them, how things relate, which component plays which role, and the solutions you've already approved. Agents read it before they pick a component.
 
 **Check the work against the jobs.** Machine checks first, then a fresh-context reviewer, then you. A mistake that comes back twice moves into a type, a lint rule, or a test, where prose can't be ignored.

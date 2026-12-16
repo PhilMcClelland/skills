@@ -2,6 +2,12 @@
 
 ## product-design-context
 
+### Unreleased
+- `check_design_context.py`: a drift check, adapted from Kapil Gowru and Mathieu Legault's check:design-system at Fern (Rhizome). Each canonical's Source code is fingerprinted; when it changes, the entry is reported as possibly out of date until checked and acknowledged with `--ack`. Untested in a real repo so far: it addresses "hand-written agent docs rot", not a drift we've observed.
+- README: a motivating example from Kapil Gowru and Mathieu Legault (Fern) of a failure only a product model catches.
+- Considered and held: a reviewer category for new patterns, and a self-review before pull requests. Held until the experiment's review records show whether they're needed; the second is a prose rule of the kind agents treat as advice.
+- Note: the controlled experiment (product-design-context-evals) tests the version at commit b074161; these changes come after it.
+
 ### 2026-12-15
 - First public release (renamed from design-memory).
 - Added from a pilot experiment: Component roles in the surfaces template, a way in and out for every mode, layer tags (`[product]`, `[component]`, `[visual]`), canonicals rendered with the pieces they ship with, a named winner when rules conflict, and a reviewer whose BLOCKING findings must name a job from the brief. Evidence: `docs/evidence.md`.
