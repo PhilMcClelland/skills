@@ -3,6 +3,7 @@
 ## product-design-context
 
 ### Unreleased
+- Product-model additions from Phil, after Eric Evans's Domain-Driven Design (2003): a **Glossary** with words not to use (ubiquitous language), checked by `check_design_context.py --ui` in UI copy (JSX text, text props, locale JSON; regression test `scripts/test_check_design_context.py`); per primitive, **Actions** only where handling isn't obvious (can't be undone, needs a reason, frequent), **Saved together** only when one save spans objects (after Evans's aggregate: the rule that requires it), and **Named conditions** under Rules (after Evans and Fowler's specification). Untested: to be compared against the current template after the experiment's H3.
 - `check_design_context.py`: a drift check, adapted from Kapil Gowru and Mathieu Legault's check:design-system at Fern (Rhizome). Each canonical's Source code is fingerprinted; when it changes, the entry is reported as possibly out of date until checked and acknowledged with `--ack`. Untested in a real repo so far: it addresses "hand-written agent docs rot", not a drift we've observed.
 - README: a motivating example from Kapil Gowru and Mathieu Legault (Fern) of a failure only a product model catches.
 - Considered and held: a reviewer category for new patterns, and a self-review before pull requests. Held until the experiment's review records show whether they're needed; the second is a prose rule of the kind agents treat as advice.

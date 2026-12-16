@@ -25,7 +25,7 @@ A surface is a region classified by the kind of work it supports. Classify the s
 - Colour, containers and icons must carry a role (recognition marker, status, control, structural container, content); otherwise drop them.
 
 ## Component roles
-Element roles say what a mark *is*. Component roles say which component expresses an interaction and what a control acts on, which it shows by where it sits. Design systems often leave this out, and agents then guess (Yesenia supplied hers: "Sheets are for editing and previewing, Modals for confirmation dialogs"). Write each one as the right result in place. Keep the defaults below unless the system says otherwise:
+Element roles say what a mark *is*. Component roles say which component expresses an interaction and what a control acts on, which it shows by where it sits. Design systems often leave this out, and agents then guess (Yesenia supplied hers: "Sheets are for editing and previewing, Modals for confirmation dialogs"). Write each one as the right result in place. Start from the product model's Actions: whether an action can be undone, how often it happens and whether it needs a reason decide its component and where it sits. Keep the defaults below unless the system says otherwise:
 - `[component]` A view or mode switch is navigation: it sits with the views it switches (tabs or a segmented control above them), not in a toolbar beside an input. *Why*: placed beside the search box, it reads as a search filter.
 - `[component]` A button acts on what's beside it. *Why*: proximity is how people read scope.
 - `[component]` Never place a control where it can be read as acting on an input it doesn't act on.
