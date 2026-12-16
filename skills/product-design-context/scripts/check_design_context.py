@@ -21,6 +21,7 @@ Checks:
 Exits 1 if there are errors (warnings alone exit 0).
 """
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -228,10 +229,14 @@ def main():
         if (repo / p).is_file():
             return [repo / p]
         if not _files:
+            # Prune skipped dirs while walking (rglob would walk all of node_modules first),
+            # and keep plain strings: Path objects for every file in a big repo cost seconds.
             skip = {"node_modules", ".git", "dist", "build", ".venv", "venv", "coverage"}
-            _files.extend(x for x in repo.rglob("*") if x.is_file() and not (skip & set(x.relative_to(repo).parts)))
+            for root, dirs, names in os.walk(repo):
+                dirs[:] = sorted(x for x in dirs if x not in skip)
+                _files.extend(os.path.join(root, x) for x in sorted(names))
         suffix = "/" + p.lstrip("./")
-        return [x for x in _files if str(x).endswith(suffix)]
+        return [Path(x) for x in _files if x.endswith(suffix) and os.path.isfile(x)]
 
     for f in sorted(d.glob("*.md")):
         for n, line in enumerate(f.read_text().splitlines(), 1):

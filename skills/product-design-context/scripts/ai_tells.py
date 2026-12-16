@@ -14,6 +14,7 @@ Skip a whole file (a specimen or token showcase page, where monospace token name
 with `ai-tell: ok-file <role>` in a comment within its first 20 lines.
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -87,9 +88,12 @@ def files_under(paths):
         if p.is_file() and p.suffix in EXTS:
             yield p
         elif p.is_dir():
-            for f in p.rglob("*"):
-                if f.suffix in EXTS and not (SKIP_DIRS & set(f.parts)):
-                    yield f
+            # Prune skipped dirs while walking: rglob("*") would descend all of node_modules first.
+            for root, dirs, names in os.walk(p):
+                dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+                for name in sorted(names):
+                    if os.path.splitext(name)[1] in EXTS:
+                        yield Path(root, name)
 
 
 def added_lines(rng, paths):
