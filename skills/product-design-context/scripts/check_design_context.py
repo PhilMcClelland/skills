@@ -2,7 +2,7 @@
 """Check a repo's design-context docs (layer 2 of the product-design-context skill).
 
 Usage:
-  check_design_context.py <design-context-dir> [--repo <repo-root>] [--surfaces-file NAME]
+  check_design_context.py <design-context-dir> [--repo <repo-root>] [--surfaces-file NAME] [--ack]
 
 Checks:
   - product model, surfaces and canonical files exist (case-insensitive names)
@@ -12,6 +12,9 @@ Checks:
   - every `path:line` citation in any .md file of the dir points at an existing file and a line within it (warning)
   - counts `(inferred)` reasons (info)
   - notes a surfaces file with no Grammar or Phases section (info)
+  - drift: each canonical entry's Source code is fingerprinted in <dir>/.canonical-fingerprints.json; when the code
+    changes, the entry is reported as possibly out of date until someone checks it and runs with --ack (warning).
+    Adapted from Fern's check:design-system (buildwithfern.com/post/rhizome-design-system).
 Exits 1 if there are errors (warnings alone exit 0).
 """
 import argparse
@@ -55,6 +58,8 @@ def main():
     ap.add_argument("dir")
     ap.add_argument("--repo", default=".")
     ap.add_argument("--surfaces-file", help="use this file for surfaces (e.g. GLOSSARY.md)")
+    ap.add_argument("--ack", action="store_true", help="record the current fingerprints of every canonical's Source code: "
+                    "run after checking that each changed entry still describes its code")
     a = ap.parse_args()
     d, repo = Path(a.dir).resolve(), Path(a.repo).resolve()
     errors, warns = [], []
@@ -83,6 +88,7 @@ def main():
     cn = files["canonical"]
     n_entries = 0
     no_fit = []
+    canon_src = {}  # entry -> Source paths, for the drift check
     if cn:
         for h, b in sections(cn.read_text()):
             if h.startswith("<"):
@@ -106,6 +112,7 @@ def main():
                 warns.append(f"{cn.name}: '{h}' Approved line doesn't quote the owner's words; confirm they approved this pattern by name")
             src_lines = [l for l in b.splitlines() if "**Source**" in l]
             srcs = [p for l in src_lines for p in paths_in(l)]
+            canon_src[h] = [p for p in srcs if (repo / p).is_file()]
             if src_lines and not srcs:
                 errors.append(f"{cn.name}: '{h}' Source has no `path`")
             for p in srcs:
@@ -148,6 +155,25 @@ def main():
                         continue
                     if ln > length:
                         warns.append(f"{f.name}:{n}: {p}:{ln} is past the end of the file ({length} lines); the citation has drifted")
+
+    # Drift: a canonical's code changed but nobody re-read its entry. The ack is only as good as the check behind it;
+    # a reviewer should read the named entry before accepting one.
+    if cn and canon_src:
+        import hashlib, json
+        fp_file = d / ".canonical-fingerprints.json"
+        now = {p: hashlib.sha256((repo / p).read_bytes()).hexdigest()[:16] for ps in canon_src.values() for p in ps}
+        if a.ack:
+            fp_file.write_text(json.dumps(now, indent=1, sort_keys=True) + "\n")
+            print(f"INFO:  acknowledged {len(now)} canonical source files in {fp_file.name}")
+        elif not fp_file.exists():
+            print(f"INFO:  no {fp_file.name} yet; run with --ack to start the drift check")
+        else:
+            old = json.loads(fp_file.read_text())
+            for h, ps in canon_src.items():
+                changed = [p for p in ps if old.get(p) != now[p]]
+                if changed:
+                    warns.append(f"{cn.name}: '{h}': its code changed since the entry was last acknowledged ({', '.join(changed)}). "
+                                 "Check Problem, When and How it sits still describe it, then run with --ack")
 
     sf = files["surfaces"]
     if sf:
