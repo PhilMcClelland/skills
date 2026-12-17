@@ -16,6 +16,7 @@ HITS = {
     "Waiting isn't a priority; it's a decision.": "not-x-but-y",
     "It shows the state it's given, not a guess.": "x-not-y-ending",
     "The pilot — and this matters — was small.": "em-dash",
+    "It was fast—very fast—and cheap.": "em-dash",
     "We leverage a robust harness.": "hype-word",
     "It's worth noting that ties are dropped.": "throat-clear",
     "The result: nobody preferred it.": "colon-reveal",
@@ -35,6 +36,7 @@ CLEAN = [
     "One launcher, one pin per note, at most one toast.",
     "On a public page with no key, one visitor can fill the store.",
     "| Elevation | raised parts, the preview |",
+    "Increased density—more apps in the same window.",
 ]
 
 

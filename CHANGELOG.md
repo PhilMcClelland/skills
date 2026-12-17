@@ -4,6 +4,7 @@
 
 ### Unreleased
 - `ai_tells.py` checks copy tells in Markdown too (docs, READMEs, captions), skipping code, quotes and link targets, with new rules for paired slogans, mirrored contrasts, "not X, it's Y", ", not a Y." endings, em-dash pauses, inflated vocabulary and throat-clearing. `scripts/test_ai_tells.py` holds worked examples, starting with the two phrases a design owner flagged on a README; future catches are added there first.
+- Em dashes flag only as a chain (two or more in a line), as the reference list says; a single one is house style for many writers.
 - Paired slogans need a contrast between two counts; plain repeated lists ("no SDK, no build step") pass.
 - A lone em dash in a table cell ("nothing here") isn't flagged; two lines of the reviewer prompt reworded to pass.
 - Quoted text ("…", “…”) is never flagged: direct quotes stay unaltered. The skill's own prose now passes the check ("A light needs evidence", "Report each light on its own", and two smaller rewrites; quotes untouched).
