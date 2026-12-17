@@ -83,8 +83,9 @@ PROSE_RULES = [
      "\"not X, it's Y\" reframe: say Y"),
     ("x-not-y-ending", re.compile(r",\s+not\s+(a|an|the)\s+\w+[.!]", re.I),
      "\"…, not a Y.\" tagline ending"),
-    ("em-dash", re.compile(r"(?<!\|)\s—\s(?!\|)|\w—\w"),  # a lone — in a table cell is "nothing here", not a pause
-     "em dash as a pause; use a full stop, colon or comma"),
+    # A chain (two or more in one line) is the tell; a single em dash is house style for many writers.
+    ("em-dash", re.compile(r"(?<!\|)\s?—\s?(?!\|).*\S\s?—"),
+     "em-dash chain: two or more in one line; break it into sentences"),
     ("hype-word", re.compile(r"\b(delve|leverag\w*|robust|pivotal|crucial|tapestry|testament|landscape|realm|elevat(e|es|ed|ing)\b|empower\w*|game.?changer|cutting.edge|holistic)\b", re.I),
      "inflated vocabulary"),
     ("throat-clear", re.compile(r"\b(it'?s worth noting|here'?s the thing|here'?s what you need to know|let'?s dive|at its core|in today'?s|the key (takeaway|insight) is)\b", re.I),
