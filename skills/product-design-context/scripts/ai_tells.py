@@ -4,7 +4,9 @@
 Usage:
   ai_tells.py <path> [<path> ...] [--diff <git-range>] [--strict]
 
-Scans .css .scss .svelte .vue .tsx .jsx .ts .js .html files under the given paths.
+Scans .css .scss .svelte .vue .tsx .jsx .ts .js .html files under the given paths for styling and copy tells, and
+.md/.mdx files (docs, READMEs, captions, PR text saved to a file) for copy tells only, skipping code blocks, quotes,
+inline code and link targets.
 With --diff, only lines added in that git range are checked (run inside the repo).
 Findings are CONCERNs (exit 0), because a tell can be legitimate when it carries a role.
 With --strict, any finding exits 1.
@@ -20,7 +22,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-EXTS = {".css", ".scss", ".svelte", ".vue", ".tsx", ".jsx", ".ts", ".js", ".html"}
+UI_EXTS = {".css", ".scss", ".svelte", ".vue", ".tsx", ".jsx", ".ts", ".js", ".html"}
+MD_EXTS = {".md", ".mdx"}
+EXTS = UI_EXTS | MD_EXTS
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "coverage", "htmlcov", ".svelte-kit"}
 
 # (name, regex, why). Patterns are deliberately conservative.
@@ -65,6 +69,48 @@ RULES = [
      re.compile(r"\blorem ipsum\b|\b(item)(\s+item){2,}\b", re.I),
      "placeholder text left in shipped UI or diagrams"),
 ]
+
+# Copy tells that only make sense in prose (Markdown). Added 2026-12-17 from a design owner's catches on README
+# captions ("same brief, two builds"; "The left build saved it; the right one asked first."): each catch is a worked
+# example in test_ai_tells.py, so a miss becomes a test before it becomes a rule.
+PROSE_RULES = [
+    ("paired-slogan", re.compile(r"\b(same|one|two|three|no)\s+\w+,\s+(two|three|one|no|different)\s+\w+\b", re.I),
+     "number/sameness slogan (\"same brief, two builds\"): say what happened"),
+    ("mirrored-clauses", re.compile(r"\b(the|this|one)\s+(left|right|first|second|former|latter|old|new)\b[^.;]{3,80}[;,]\s+(the|this|that)\s+(other|left|right|second|latter|new|old)\b", re.I),
+     "mirrored contrast (\"the left …; the right one …\"): state the one fact that matters"),
+    ("not-x-but-y", re.compile(r"\b(isn't|is not|wasn't|not)\s+(just\s+|only\s+|merely\s+)?(a|an|the|about)?\s*\w+(\s\w+)?[,;]\s+(it's|it is|but|it was)\b", re.I),
+     "\"not X, it's Y\" reframe: say Y"),
+    ("x-not-y-ending", re.compile(r",\s+not\s+(a|an|the)\s+\w+[.!]", re.I),
+     "\"…, not a Y.\" tagline ending"),
+    ("em-dash", re.compile(r"\s—\s|\w—\w"),
+     "em dash as a pause; use a full stop, colon or comma"),
+    ("hype-word", re.compile(r"\b(delve|leverag\w*|robust|pivotal|crucial|tapestry|testament|landscape|realm|elevat\w*|empower\w*|game.?changer|cutting.edge|holistic)\b", re.I),
+     "inflated vocabulary"),
+    ("throat-clear", re.compile(r"\b(it'?s worth noting|here'?s the thing|here'?s what you need to know|let'?s dive|at its core|in today'?s|the key (takeaway|insight) is)\b", re.I),
+     "throat-clearing opener: announce less, say it"),
+    ("colon-reveal", re.compile(r"^(The (result|answer|catch|twist|kicker|upshot)|Bottom line|Spoiler):\s", re.I),
+     "colon reveal"),
+]
+COPY_RULES = {"hedge-copy", "fake-proof", "placeholder-copy", "sparkle-emoji"}  # UI rules that also apply to prose
+
+
+def prose_lines(lines):
+    """Markdown lines with code, quotes, inline code and link targets removed (they're not our prose)."""
+    fence = False
+    for f, i, l in lines:
+        if l.strip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence or l.lstrip().startswith(">"):
+            continue
+        yield f, i, re.sub(r"`[^`]*`", "", re.sub(r"\]\([^)]*\)", "]", l))
+
+
+def rules_for(f):
+    if Path(f).suffix in MD_EXTS:
+        return [r for r in RULES if r[0] in COPY_RULES] + PROSE_RULES
+    return RULES
+
 
 STACK_KINDS = 3  # distinct tell kinds in one file before it is reported as a stack
 
@@ -129,11 +175,14 @@ def main():
                     pass
         lines = gen()
 
+    lines = list(lines)
+    md = [x for x in lines if Path(x[0]).suffix in MD_EXTS]
+    lines = [x for x in lines if Path(x[0]).suffix not in MD_EXTS] + list(prose_lines(md))
     counts, n, per_file = {}, 0, {}
     for f, i, l in lines:
         if ALLOW.search(l) or len(l) > 2000 or file_opted_out(f):
             continue
-        for name, rx, why in RULES:
+        for name, rx, why in rules_for(f):
             if rx.search(l):
                 n += 1
                 counts[name] = counts.get(name, 0) + 1
