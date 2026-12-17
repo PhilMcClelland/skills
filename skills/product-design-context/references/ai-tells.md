@@ -1,5 +1,5 @@
 # AI tells: styling defaults that mark UI as machine-made
-<!-- ai-tell: ok-file catalogue: this page quotes the tells it lists -->
+<!-- ai-tell: ok-file this page teaches the tells; its examples are the point -->
 
 These are the patterns models reach for when nothing in the product context says otherwise. Each one is decoration standing in for a decision. The rule is the same as for every element (conviction 3 in SKILL.md): **a style must carry a role**: recognition marker, status, control, structure or content. If it does, and it's used consistently, keep it and record the role in surfaces.md. If it's there because it "looks designed", cut it.
 
