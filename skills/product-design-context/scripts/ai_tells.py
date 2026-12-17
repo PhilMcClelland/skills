@@ -95,7 +95,7 @@ COPY_RULES = {"hedge-copy", "fake-proof", "placeholder-copy", "sparkle-emoji"}  
 
 
 def prose_lines(lines):
-    """Markdown lines with code, quotes, inline code and link targets removed (they're not our prose)."""
+    """Markdown lines with code, block quotes, quoted text, inline code and link targets removed (they're not our prose)."""
     fence = False
     for f, i, l in lines:
         if l.strip().startswith(("```", "~~~")):
@@ -103,7 +103,9 @@ def prose_lines(lines):
             continue
         if fence or l.lstrip().startswith(">"):
             continue
-        yield f, i, re.sub(r"`[^`]*`", "", re.sub(r"\]\([^)]*\)", "]", l))
+        # Direct quotes are someone else's words and stay unaltered, so they're never flagged.
+        l = re.sub(r'"[^"\n]*"|“[^”\n]*”', '""', re.sub(r"`[^`]*`", "", re.sub(r"\]\([^)]*\)", "]", l)))
+        yield f, i, l
 
 
 def rules_for(f):

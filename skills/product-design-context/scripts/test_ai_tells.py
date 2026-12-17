@@ -27,6 +27,8 @@ CLEAN = [
     "> The left build saved it; the right one asked first.",
     "Run `same x, two y` as a test.",
     "See [the guide](https://example.com/a—b).",
+    'Kaelig: "Off-brand code looks fine in review — and ships."',
+    'A reviewer called it “same brief, two builds”.',
 ]
 
 
