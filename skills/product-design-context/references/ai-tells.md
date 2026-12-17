@@ -1,4 +1,5 @@
 # AI tells: styling defaults that mark UI as machine-made
+<!-- ai-tell: ok-file catalogue: this page quotes the tells it lists -->
 
 These are the patterns models reach for when nothing in the product context says otherwise. Each one is decoration standing in for a decision. The rule is the same as for every element (conviction 3 in SKILL.md): **a style must carry a role**: recognition marker, status, control, structure or content. If it does, and it's used consistently, keep it and record the role in surfaces.md. If it's there because it "looks designed", cut it.
 
@@ -31,6 +32,7 @@ The antidote isn't blandness; it's *product-specific* decisions. Commenteer's "o
 | **Fake chrome**: a macOS-window terminal with a copy button, an "Ask AI anything…" bar that isn't the product's | Borrowed affordances that signal "developer" or "AI" | "this is technical" | The product's real controls; show code in the project's code block |
 
 ## Copy tells
+`scripts/ai_tells.py` checks these in Markdown as well as UI source (docs, READMEs, captions); `scripts/test_ai_tells.py` holds a worked example for each, and a reviewer's catch the check missed becomes a new example there first.
 - Em-dash chains, and hedge words like "quietly", "seamlessly", "effortlessly", "simply". Yesenia: "AI is trained to hedge. That doesn't mean that you should."
 - Title Case Headings, exclamation marks, "Oops!", cheerful empty states that say nothing.
 - "Unlock", "supercharge", "elevate", "dive in", "at your fingertips".
@@ -38,6 +40,7 @@ The antidote isn't blandness; it's *product-specific* decisions. Commenteer's "o
 - "X, not Y" reframes used as headings or slogans: "Strategic infrastructure, not vanity metrics", "Readable systems, not just rendered UI", "Durability over short-term optimisation". Say the thing; drop the straw man.
 - "It's not just X, it's Y" and its cousins ("More than a tool, a partner"). Say what it is.
 - Three-beat staccato taglines: "AI understands. AI builds. Humans ship."
+- Paired slogans and mirrored contrasts: "same brief, two builds"; "The left build saved it; the right one asked first." Say the one fact that matters, once. (A design owner's catches on a README, 2026-12-17.)
 - Results written as abstract nouns ("Clarity / Consistency / Legibility / Reuse") where a reader expects something that happened. Write one observed result instead, even an unmeasured one ("the agent stopped rebuilding components that already existed").
 - Placeholder text left in shipped diagrams or mock UI ("item item item", "Label", "Lorem ipsum").
 - Badge copy that inflates: "MOST POPULAR", "AI-POWERED", "SOC2 TYPE ∞".
