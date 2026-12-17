@@ -34,6 +34,7 @@ CLEAN = [
     "The client is a script tag. No SDK, no build step.",
     "One launcher, one pin per note, at most one toast.",
     "On a public page with no key, one visitor can fill the store.",
+    "| Elevation | raised parts, the preview |",
 ]
 
 
