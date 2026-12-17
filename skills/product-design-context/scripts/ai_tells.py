@@ -82,7 +82,7 @@ PROSE_RULES = [
      "\"not X, it's Y\" reframe: say Y"),
     ("x-not-y-ending", re.compile(r",\s+not\s+(a|an|the)\s+\w+[.!]", re.I),
      "\"…, not a Y.\" tagline ending"),
-    ("em-dash", re.compile(r"\s—\s|\w—\w"),
+    ("em-dash", re.compile(r"(?<!\|)\s—\s(?!\|)|\w—\w"),  # a lone — in a table cell is "nothing here", not a pause
      "em dash as a pause; use a full stop, colon or comma"),
     ("hype-word", re.compile(r"\b(delve|leverag\w*|robust|pivotal|crucial|tapestry|testament|landscape|realm|elevat\w*|empower\w*|game.?changer|cutting.edge|holistic)\b", re.I),
      "inflated vocabulary"),

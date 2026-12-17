@@ -29,6 +29,7 @@ CLEAN = [
     "See [the guide](https://example.com/a—b).",
     'Kaelig: "Off-brand code looks fine in review — and ships."',
     'A reviewer called it “same brief, two builds”.',
+    "| Work in progress | <skeletons> | — | Loops only while running |",
 ]
 
 
