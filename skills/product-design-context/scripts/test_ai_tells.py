@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HITS = {
     "Demo: same brief, two builds.": "paired-slogan",
+    "One spec, three systems.": "paired-slogan",
     "The left build saved it; the right one asked first.": "mirrored-clauses",
     "Waiting isn't a priority; it's a decision.": "not-x-but-y",
     "It shows the state it's given, not a guess.": "x-not-y-ending",
@@ -30,6 +31,9 @@ CLEAN = [
     'Kaelig: "Off-brand code looks fine in review — and ships."',
     'A reviewer called it “same brief, two builds”.',
     "| Work in progress | <skeletons> | — | Loops only while running |",
+    "The client is a script tag. No SDK, no build step.",
+    "One launcher, one pin per note, at most one toast.",
+    "On a public page with no key, one visitor can fill the store.",
 ]
 
 

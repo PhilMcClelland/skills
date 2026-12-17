@@ -74,7 +74,8 @@ RULES = [
 # captions ("same brief, two builds"; "The left build saved it; the right one asked first."): each catch is a worked
 # example in test_ai_tells.py, so a miss becomes a test before it becomes a rule.
 PROSE_RULES = [
-    ("paired-slogan", re.compile(r"\b(same|one|two|three|no)\s+\w+,\s+(two|three|one|no|different)\s+\w+\b", re.I),
+    # a contrast between two counts ("same brief, two builds"); plain repeated lists ("no SDK, no build step") are fine
+    ("paired-slogan", re.compile(r"\b(same|one|two|three)\s+\w+,\s+(?!\1\b)(two|three|one|different|many)\s+\w+\b", re.I),
      "number/sameness slogan (\"same brief, two builds\"): say what happened"),
     ("mirrored-clauses", re.compile(r"\b(the|this|one)\s+(left|right|first|second|former|latter|old|new)\b[^.;]{3,80}[;,]\s+(the|this|that)\s+(other|left|right|second|latter|new|old)\b", re.I),
      "mirrored contrast (\"the left …; the right one …\"): state the one fact that matters"),

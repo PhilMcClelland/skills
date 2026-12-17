@@ -4,6 +4,7 @@
 
 ### Unreleased
 - `ai_tells.py` checks copy tells in Markdown too (docs, READMEs, captions), skipping code, quotes and link targets, with new rules for paired slogans, mirrored contrasts, "not X, it's Y", ", not a Y." endings, em-dash pauses, inflated vocabulary and throat-clearing. `scripts/test_ai_tells.py` holds worked examples, starting with the two phrases a design owner flagged on a README; future catches are added there first.
+- Paired slogans need a contrast between two counts; plain repeated lists ("no SDK, no build step") pass.
 - A lone em dash in a table cell ("nothing here") isn't flagged; two lines of the reviewer prompt reworded to pass.
 - Quoted text ("…", “…”) is never flagged: direct quotes stay unaltered. The skill's own prose now passes the check ("A light needs evidence", "Report each light on its own", and two smaller rewrites; quotes untouched).
 - Product-model additions from Phil, after Eric Evans's Domain-Driven Design (2003): a **Glossary** with words not to use (ubiquitous language), checked by `check_design_context.py --ui` in UI copy (JSX text, text props, locale JSON; regression test `scripts/test_check_design_context.py`); per primitive, **Actions** only where handling isn't obvious (can't be undone, needs a reason, frequent), **Saved together** only when one save spans objects (after Evans's aggregate: the rule that requires it), and **Named conditions** under Rules (after Evans and Fowler's specification). Untested: to be compared against the current template after the experiment's H3.
