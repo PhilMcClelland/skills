@@ -83,6 +83,9 @@ PROSE_RULES = [
      "\"not X, it's Y\" reframe: say Y"),
     ("x-not-y-ending", re.compile(r",\s+not\s+(a|an|the)\s+\w+[.!]", re.I),
      "\"…, not a Y.\" tagline ending"),
+    # a label with a qualifier tacked on ("Demo, not part of the results."): say the fact plainly instead
+    ("label-disclaimer", re.compile(r"(^|\*\*|\.\s)\s*[A-Z]\w*(\s\w+){0,2},\s+not\s+[^.!?]{2,40}[.!]"),
+     "label + \"not X\" disclaimer: here's a thing, it's not that other thing"),
     # A chain (two or more in one line) is the tell; a single em dash is house style for many writers.
     ("em-dash", re.compile(r"(?<!\|)\s?—\s?(?!\|).*\S\s?—"),
      "em-dash chain: two or more in one line; break it into sentences"),

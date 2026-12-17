@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 HITS = {
     "Demo: same brief, two builds.": "paired-slogan",
     "One spec, three systems.": "paired-slogan",
+    "**Demo, not part of the results.** Sonnet built both pages.": "label-disclaimer",
     "The left build saved it; the right one asked first.": "mirrored-clauses",
     "Waiting isn't a priority; it's a decision.": "not-x-but-y",
     "It shows the state it's given, not a guess.": "x-not-y-ending",
